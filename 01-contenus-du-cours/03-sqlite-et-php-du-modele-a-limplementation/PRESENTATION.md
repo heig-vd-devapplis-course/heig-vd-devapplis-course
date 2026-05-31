@@ -263,8 +263,9 @@ Quelques commandes utiles dans le shell :
 **Après-midi : Construire**
 
 1. Créer la base de données (MPD)
-2. Insérer les données
-3. Tester les requêtes
+2. Préparer les données (fichiers CSV)
+3. Insérer les données
+4. Tester les requêtes
 
 </div>
 </div>
