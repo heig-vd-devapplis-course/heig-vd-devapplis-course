@@ -3,11 +3,14 @@ marp: true
 theme: custom-marp-theme
 size: 16:9
 paginate: true
-author: L. Delafontaine, N. Romano avec l'aide de GitHub Copilot
+author: L. Delafontaine et N. Romano
 description:
-  Utiliser SQLite avec PHP pour le cours DévAppliS à la HEIG-VD, Suisse
-url: https://heig-vd-devapplis-course.github.io/heig-vd-devapplis-course/01-contenus-du-cours/03-utiliser-sqlite-avec-php/presentation.html
-header: "[**Utiliser SQLite avec PHP**][contenu-complet-sur-github]"
+  SQLite et PHP - du modèle à l'implémentation pour le cours DévAppliS à la
+  HEIG-VD, Suisse
+url: https://heig-vd-devapplis-course.github.io/heig-vd-devapplis-course/01-contenus-du-cours/03-sqlite-et-php-du-modele-a-limplementation/presentation.html
+header:
+  "[**SQLite et PHP : du modèle à
+  l'implémentation**][contenu-complet-sur-github]"
 footer:
   "[**HEIG-VD**](https://heig-vd.ch) - [DévAppliS Course
   2025-2026](https://github.com/heig-vd-devapplis-course/heig-vd-devapplis-course)
@@ -16,146 +19,189 @@ headingDivider: 6
 math: mathjax
 ---
 
-# Utiliser SQLite avec PHP
+# SQLite et PHP : du modèle à l'implémentation
 
 <!--
 _class: lead
 _paginate: false
 -->
 
-<https://github.com/heig-vd-devapplis-course/heig-vd-devapplis-course>
+<img src="images/github-mark.png" height="40px" style="vertical-align:middle"> `heig-vd-devapplis-course`
 
-Visualiser le contenu complet sur GitHub [à cette
-adresse][contenu-complet-sur-github].
-
-<small>L. Delafontaine, N. Romano avec l'aide de
-[GitHub Copilot](https://github.com/features/copilot).</small>
+<small>L. Delafontaine et N. Romano.</small>
 
 <small>Ce travail est sous licence [CC BY-SA 4.0][license].</small>
 
-## Vous connaissez déjà PostgreSQL
+<style>
+section { font-size: 26px; }
+</style>
 
-- Dans les cours _Modélisation de données_ et _Infrastructure de données_, vous
-  avez travaillé avec **PostgreSQL** : un système de gestion de base de données
-  (SGBD) complet
-- PostgreSQL est un serveur : il tourne en arrière-plan, écoute sur un port
-  réseau, et gère les connexions de plusieurs clients simultanément
-- Dans ce cours, nous allons utiliser une base de données différente :
-  **SQLite**
+## Deux grandes familles de bases de données
 
-## PostgreSQL vs SQLite - Architecture (1/2)
+<div class="two-columns">
+<div>
 
-PostgreSQL fonctionne en mode **client-serveur** :
+- **Client-serveur** : un processus serveur dédié gère les données et répond aux
+  requêtes des clients via le réseau
+- **Embarquée** (_embedded_) : la bibliothèque est intégrée à l'application, les
+  données vivent dans un fichier local
 
-- Un processus serveur (`postgres`) tourne en permanence sur une machine
-- Les clients (PHP, psql, pgAdmin etc.) se connectent via TCP/IP avec un nom
-  d'utilisateur et un mot de passe
-- Les données sont stockées dans un répertoire géré par le serveur
+</div>
+<div>
 
-## PostgreSQL vs SQLite - Architecture (2/2)
+![](images/postgres-vs-sqlite.webp)
 
-SQLite fonctionne de façon **embarquée** :
+<small>[SQLite vs PostgreSQL - Performance Comparison](https://medium.com/pythonic-af/sqlite-vs-postgresql-performance-comparison-46ba1d39c9c8)</small>
 
-- Il n'y a **aucun serveur** à démarrer ou à configurer
-- La base de données entière est un **fichier unique** (ex. `database.sqlite`)
-- PHP lit et écrit directement dans ce fichier via une bibliothèque intégrée
+</div>
+</div>
 
-## Comparaison des deux approches
+## Client-serveur vs Embarqué
 
-|                        | PostgreSQL          | SQLite              |
-| ---------------------- | ------------------- | ------------------- |
-| Architecture           | Client-serveur      | Embarqué (fichier)  |
-| Installation           | Serveur requis      | Aucune              |
-| Connexion              | TCP/IP, auth réseau | Chemin vers fichier |
-| Utilisateurs multiples | Oui (concurrent)    | Limité              |
-| Taille des données     | Très grande échelle | Petite/moyenne      |
-| Cas d'usage typique    | Production, API     | Prototypage, mobile |
+<div class="two-columns">
+<div>
 
-## Pourquoi SQLite dans ce cours ? (1/2)
+**Client-serveur**
 
-- SQLite est **intégré nativement à PHP** : aucune installation supplémentaire
-  n'est nécessaire, il est disponible directement via la classe `PDO`
-- Il est **idéal pour apprendre** : on se concentre sur la logique PHP et SQL,
-  pas sur la configuration d'un serveur
-- Le déploiement est **très simple** : copier le fichier de base de données
-  suffit, pas besoin de migrer un serveur
+- Serveur dédié, toujours actif
+- Connexion via TCP/IP + authentification
+- Gestion des accès concurrents
+- Rôles, permissions, réplication
+- Adapté à plusieurs applications et utilisateurs
 
-## Pourquoi SQLite dans ce cours ? (2/2)
+</div>
+<div>
 
-- Les applications que vous allez développer sont de **petite taille** : peu
-  d'utilisateurs simultanés, pas de besoins de haute disponibilité
-- SQLite est utilisé en production dans des millions d'applications (apps
-  mobiles, appareils embarqués, petits sites web)
-- Ce que vous apprenez avec SQLite est **directement transférable** à PostgreSQL
-  : la syntaxe SQL est quasi identique
+**Embarqué**
 
-## Ce que PostgreSQL apporte en plus
+- Aucun serveur à démarrer
+- Accès direct à un fichier local
+- Intégré dans le processus applicatif
+- Zéro configuration, déploiement immédiat
+- Adapté à une application unique
 
-En situation de production réelle ou avec de nombreux utilisateurs, PostgreSQL
-offre des fonctionnalités que SQLite ne propose pas :
+</div>
+</div>
 
-- **Accès concurrent** : plusieurs utilisateurs en écriture simultanément
-- **Rôles et permissions** : gestion fine des droits d'accès par utilisateur
-- **Réplication et sauvegarde** : haute disponibilité et tolérance aux pannes
-- **Types avancés** : JSON natif, tableaux, géométrie, etc
+## SGBD client-serveur
 
-Vous avez étudié ces aspects dans le cours _Infrastructure de données_.
+<div class="two-columns">
+<div>
 
-## Comparaison de syntaxe SQL - Types (1/3)
+![height:60px](images/postgresql.svg)
 
-PostgreSQL impose des types **stricts** avec une sémantique précise :
+**PostgreSQL** : vous le connaissez déjà (_Modélisation de données_,
+_Infrastructure de données_)
+
+- Open-source, standards SQL stricts
+- Types avancés (JSON, géométrie...)
+- Référence pour les applications web de production
+
+</div>
+<div>
+
+![height:60px](images/mariadb.svg)
+
+**MariaDB** : fork open-source de MySQL, très répandu dans le monde du web
+
+- Stack **LAMP** classique : Linux, Apache, MariaDB, PHP
+- Vous allez le voir en _ProgServ2_
+- Interface identique du point de vue de l'application (PDO, TCP, auth)
+
+</div>
+</div>
+
+## SGBD embarqués
+
+<div class="two-columns">
+<div>
+
+![height:60px](images/sqlite.svg)
+
+**SQLite** : la base de données embarquée la plus utilisée au monde
+
+- Présente sur chaque smartphone (Android, iOS)
+- Intégrée nativement dans PHP
+- Fichier unique, zéro configuration, syntaxe SQL standard
+
+</div>
+<div>
+
+![height:60px](images/duckdb.svg)
+
+**DuckDB** : système OLAP embarqué
+
+- Même principe (fichier, pas de serveur)
+- Optimisé pour les agrégations analytiques sur de grands volumes
+- Lit nativement des fichiers CSV, Parquet, JSON
+
+</div>
+</div>
+
+## Pourquoi SQLite dans ce cours ?
+
+- **Intégré nativement à PHP** : disponible directement via `PDO`, sans
+  installation supplémentaire
+- **Idéal pour apprendre** : on se concentre sur PHP et SQL, pas sur la
+  configuration d'un serveur
+- **Déploiement trivial** : copier le fichier suffit
+- Les applications développées ici sont de **petite taille** (peu
+  d'utilisateurs, pas de haute disponibilité requise)
+- La syntaxe SQL est **quasi identique** à PostgreSQL --> les acquis sont
+  directement transférables
+
+## Différences SQL - Types
+
+<div class="two-columns">
+<div>
+
+**PostgreSQL** : types stricts
 
 ```sql
 CREATE TABLE utilisateurs (
-  id        SERIAL PRIMARY KEY,
-  nom       VARCHAR(100) NOT NULL,
-  actif     BOOLEAN DEFAULT TRUE,
-  solde     NUMERIC(10, 2),
-  cree_le   TIMESTAMP DEFAULT NOW()
+  id      SERIAL PRIMARY KEY,
+  nom     VARCHAR(100) NOT NULL,
+  actif   BOOLEAN DEFAULT TRUE,
+  cree_le TIMESTAMP DEFAULT NOW()
 );
 ```
 
-Le serveur **refuse** toute valeur qui ne correspond pas au type déclaré.
+</div>
+<div>
 
-## Comparaison de syntaxe SQL - Types (2/3)
-
-SQLite utilise un système d'**affinité de types** : il ne stocke que 5 classes
-internes (`NULL`, `INTEGER`, `REAL`, `TEXT`, `BLOB`).
+**SQLite** : affinité de types (`NULL`, `INTEGER`, `REAL`, `TEXT`, `BLOB`)
 
 ```sql
 CREATE TABLE utilisateurs (
-  id        INTEGER PRIMARY KEY AUTOINCREMENT,
-  nom       TEXT NOT NULL,
-  actif     INTEGER DEFAULT 1,   -- 0 = false, 1 = true
-  solde     REAL,
-  cree_le   TEXT DEFAULT (datetime('now'))
+  id      INTEGER PRIMARY KEY AUTOINCREMENT,
+  nom     TEXT NOT NULL,
+  actif   INTEGER DEFAULT 1,
+  cree_le TEXT DEFAULT (datetime('now'))
 );
 ```
 
-SQLite **accepte** n'importe quel nom de type — `VARCHAR(100)` est stocké comme
-`TEXT`.
+</div>
+</div>
 
-## Comparaison de syntaxe SQL - Types (3/3)
+## Différences SQL - Correspondance des types
 
-| Besoin        | PostgreSQL             | SQLite                     |
-| ------------- | ---------------------- | -------------------------- |
-| Entier auto   | `SERIAL` / `BIGSERIAL` | `INTEGER PK AUTOINCREMENT` |
-| Texte         | `VARCHAR(n)` / `TEXT`  | `TEXT`                     |
-| Booléen       | `BOOLEAN`              | `INTEGER` (0 / 1)          |
-| Décimal       | `NUMERIC(p, s)`        | `REAL`                     |
-| Date et heure | `DATE` / `TIMESTAMP`   | `TEXT` (ISO 8601)          |
-| JSON          | `JSON` / `JSONB`       | `TEXT`                     |
+| Besoin             | PostgreSQL             | SQLite                     |
+| ------------------ | ---------------------- | -------------------------- |
+| Entier automatique | `SERIAL` / `BIGSERIAL` | `INTEGER PK AUTOINCREMENT` |
+| Texte              | `VARCHAR(n)` / `TEXT`  | `TEXT`                     |
+| Booléen            | `BOOLEAN`              | `INTEGER` (0 / 1)          |
+| Décimal            | `NUMERIC(p, s)`        | `REAL`                     |
+| Date et heure      | `DATE` / `TIMESTAMP`   | `TEXT` (ISO 8601)          |
 
-> SQLite est **permissif** : écrire `VARCHAR(100)` fonctionne, mais c'est du
-> `TEXT` sous le capot.
+- **SQLite est **permissif** : `VARCHAR(100)` est accepté mais stocké comme
+  `TEXT`.**
 
-## Comparaison de syntaxe SQL - Requêtes
+## Différences SQL - Requêtes
 
 Les requêtes `SELECT`, `INSERT`, `UPDATE`, `DELETE` et les jointures sont
 **identiques** dans les deux systèmes :
 
 ```sql
--- Fonctionne aussi bien avec PostgreSQL qu'avec SQLite
 SELECT u.nom, COUNT(c.id) AS nb_commandes
 FROM utilisateurs u
 LEFT JOIN commandes c ON c.utilisateur_id = u.id
@@ -164,8 +210,180 @@ GROUP BY u.nom
 ORDER BY nb_commandes DESC;
 ```
 
-Les différences se limitent aux **types**, à quelques **fonctions** (`NOW()` →
-`datetime('now')`) et aux **séquences automatiques**.
+Les différences se limitent aux **types** et à quelques **fonctions** (`NOW()`
+--> `datetime('now')`).
+
+## C'est parti !
+
+<div class="two-columns">
+<div>
+
+Pour créer et ouvrir une base de données SQLite dans le terminal :
+
+```bash
+sqlite3 ma_base.db
+```
+
+SQLite crée le fichier s'il n'existe pas encore. Vous êtes ensuite dans le shell
+interactif SQLite :
+
+```
+SQLite version 3.x.x
+Enter ".help" for usage hints.
+sqlite>
+```
+
+</div>
+<div>
+
+Quelques commandes utiles dans le shell :
+
+| Commande  | Description                      |
+| --------- | -------------------------------- |
+| `.tables` | Lister les tables                |
+| `.schema` | Afficher la structure des tables |
+| `.quit`   | Quitter                          |
+
+</div>
+</div>
+
+## Programme de la journée
+
+<div class="two-columns">
+<div>
+
+**Matin : Modéliser**
+
+1. Explorer la maquette Figma
+2. Produire le MCD et MLD
+
+</div>
+<div>
+
+**Après-midi : Construire**
+
+1. Créer la base de données (MPD)
+2. Insérer les données
+3. Tester les requêtes
+
+</div>
+</div>
+
+## Ce que l'application doit stocker
+
+<div class="two-columns">
+<div>
+
+**Les personnages**
+
+- Nom, ville, canton
+- Année de naissance
+- Thème climatique associé (ex. transports, agriculture...)
+
+**Les scénarios climatiques**
+
+- Nom (optimiste, médian, pessimiste)
+- Réchauffement global et suisse (°C)
+- Codes SSP (trajectoire socio-économique) et RCP (concentration de CO₂)
+
+</div>
+<div>
+
+**Les impacts**
+
+- À quelle année un événement se produit
+- Sa description
+- Pour quel personnage et quel scénario
+
+**Les relations**
+
+- Un personnage a des impacts dans plusieurs scénarios
+- Un scénario concerne plusieurs personnages
+- Un impact appartient à un seul personnage et un seul scénario
+
+</div>
+</div>
+
+## Les étapes du projet
+
+<div class="two-columns">
+<div>
+
+1. **Explorer la maquette** : quelles données sont affichées ?
+2. **MCD** : entités, attributs, cardinalités
+3. **MLD** : tables, clés primaires et étrangères
+4. **MPD** : `schema.sql` → `sqlite3 ma_base.db < schema.sql`
+5. **Insérer** : créez des fichiers CSV, importez-les dans SQLite
+6. **Tester** : une requête SQL par page de la maquette
+
+</div>
+<div>
+
+<a href="https://dun-series-47099413.figma.site/"><img src="images/maquette-figma.png" height="480px"></a>
+
+</div>
+</div>
+
+## Insérer des données via CSV
+
+<div class="two-columns">
+<div>
+
+**1. Créez un fichier CSV**
+
+```csv
+nom,ville,canton,annee_naissance,theme
+Ajla,Zürich,ZH,2025,Transports publics
+Camille,Lausanne,VD,2000,Loisirs lacustres
+```
+
+La première ligne doit correspondre exactement aux colonnes de la table.
+
+</div>
+<div>
+
+**2. Importez dans SQLite**
+
+```bash
+sqlite3 ma_base.db
+```
+
+```sql
+.mode csv
+.import --skip 1 personnages.csv personnage
+```
+
+Vérifiez :
+
+```sql
+SELECT * FROM personnage;
+```
+
+| ⚠️ Rappel : l'ordre est important ! |
+| :---------------------------------- |
+
+</div>
+</div>
+
+## Checkpoint fin de journée
+
+Avant de terminer, vérifiez que vous avez :
+
+- [ ] MCD, MLD et MPD exportés en image dans le dépôt (`.png`, `.svg` ou `.pdf`)
+- [ ] `schema.sql` commité avec les `CREATE TABLE`
+- [ ] Fichiers CSV ajoutés dans le dépôt
+- [ ] Base de données locale créée et peuplée
+- [ ] Requêtes testées pour chaque page de la maquette
+- [ ] PR journalière créée (Ludovic et Noemi en tant que reviewers)
+
+## Pour la suite...
+
+Vous avez déjà vu comment connecter PHP à une base de données avec PDO en
+_ProgServ1_. C'est exactement ce que vous allez réutiliser pour afficher les
+données de votre base SQLite dans vos pages PHP.
+
+| 📘 Rappel : [ProgServ1 - Bases de données et PDO](https://github.com/heig-vd-progserv-course/heig-vd-progserv1-course/blob/main/01-contenus-du-cours/05-bases-de-donnees-et-pdo/README.md) |
+| :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 
 ## Questions ?
 
@@ -173,14 +391,20 @@ Les différences se limitent aux **types**, à quelques **fonctions** (`NOW()` �
 
 ## Sources
 
-- [SQLite Documentation](https://sqlite.org/docs.html) : documentation
-  officielle de SQLite
+- [SQLite Documentation](https://sqlite.org/docs.html)
+- [PostgreSQL Documentation](https://www.postgresql.org/docs/current/index.html)
+- [MariaDB Documentation](https://mariadb.com/kb/en/)
+- [DuckDB Documentation](https://duckdb.org/docs/)
 - [SQLite vs PostgreSQL - Detailed Comparison](https://www.datacamp.com/blog/sqlite-vs-postgresql-detailed-comparison)
   par DataCamp
+- [SQLite vs PostgreSQL - Performance Comparison](https://medium.com/pythonic-af/sqlite-vs-postgresql-performance-comparison-46ba1d39c9c8)
+  par Pythonic AF (image)
+- [ProgServ1 - Bases de données et PDO](https://github.com/heig-vd-progserv-course/heig-vd-progserv1-course/blob/main/01-contenus-du-cours/05-bases-de-donnees-et-pdo/README.md)
+  cours ProgServ1 HEIG-VD
 
 <!-- URLs -->
 
 [license]:
 	https://github.com/heig-vd-devapplis-course/heig-vd-devapplis-course/blob/main/LICENSE.md
 [contenu-complet-sur-github]:
-	https://github.com/heig-vd-devapplis-course/heig-vd-devapplis-course/blob/main/01-contenus-du-cours/03-utiliser-sqlite-avec-php/README.md
+	https://github.com/heig-vd-devapplis-course/heig-vd-devapplis-course/blob/main/01-contenus-du-cours/03-sqlite-et-php-du-modele-a-limplementation/README.md

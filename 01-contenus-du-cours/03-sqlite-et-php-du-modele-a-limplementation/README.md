@@ -1,6 +1,6 @@
-# Utiliser SQLite avec PHP
+# SQLite et PHP : du modèle à l'implémentation
 
-L. Delafontaine, avec l'aide de GitHub Copilot.
+L. Delafontaine et N. Romano.
 
 Ce travail est sous licence [CC BY-SA 4.0][license].
 
@@ -13,9 +13,9 @@ Ce travail est sous licence [CC BY-SA 4.0][license].
 
 Le contenu de ce document est décrit dans la présentation associée, disponible
 ici :
-[Présentation (web)](https://heig-vd-devapplis-course.github.io/heig-vd-devapplis-course/01-contenus-du-cours/03-utiliser-sqlite-avec-php/presentation.html)
+[Présentation (web)](https://heig-vd-devapplis-course.github.io/heig-vd-devapplis-course/01-contenus-du-cours/03-sqlite-et-php-du-modele-a-limplementation/presentation.html)
 ·
-[Présentation (PDF)](https://heig-vd-devapplis-course.github.io/heig-vd-devapplis-course/01-contenus-du-cours/03-utiliser-sqlite-avec-php/03-utiliser-sqlite-avec-php-presentation.pdf).
+[Présentation (PDF)](https://heig-vd-devapplis-course.github.io/heig-vd-devapplis-course/01-contenus-du-cours/03-sqlite-et-php-du-modele-a-limplementation/03-sqlite-et-php-du-modele-a-limplementation-presentation.pdf).
 
 <!-- URLs -->
 
