@@ -49,7 +49,7 @@ section { font-size: 26px; }
 </div>
 <div>
 
-![](images/postgres-vs-sqlite.webp)
+![SQLite vs PostgreSQL](https://miro.medium.com/v2/resize:fit:720/format:webp/1*CeZMplGgtwVfB8pPNmBLYw.png)
 
 <small>[SQLite vs PostgreSQL - Performance Comparison](https://medium.com/pythonic-af/sqlite-vs-postgresql-performance-comparison-46ba1d39c9c8)</small>
 
