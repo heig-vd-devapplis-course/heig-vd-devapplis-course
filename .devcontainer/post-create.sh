@@ -19,3 +19,6 @@ sudo apt install --yes ghostscript
 
 # Install network utilities (dig, nslookup, ping, ncat)
 sudo apt install --yes dnsutils iputils-ping ncat
+
+# Install SQLite CLI
+sudo apt install --yes sqlite3
