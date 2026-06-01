@@ -370,12 +370,12 @@ SELECT * FROM personnage;
 
 Avant de terminer, vérifiez que vous avez :
 
-- [ ] MCD, MLD et MPD exportés en image dans le dépôt (`.png`, `.svg` ou `.pdf`)
-- [ ] `schema.sql` commité avec les `CREATE TABLE`
-- [ ] Fichiers CSV ajoutés dans le dépôt
-- [ ] Base de données locale créée et peuplée
-- [ ] Requêtes testées pour chaque page de la maquette
-- [ ] PR journalière créée (Ludovic et Noemi en tant que reviewers)
+- ✅ MCD, MLD et MPD exportés en image dans le dépôt (`.png`, `.svg` ou `.pdf`)
+- ✅ `schema.sql` commité avec les `CREATE TABLE`
+- ✅ Fichiers CSV ajoutés dans le dépôt
+- ✅ Base de données locale créée et peuplée
+- ✅ Requêtes testées pour chaque page de la maquette
+- ✅ PR journalière créée (Ludovic et Noemi en tant que reviewers)
 
 ## Pour la suite...
 

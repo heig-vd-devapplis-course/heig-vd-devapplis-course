@@ -34,7 +34,7 @@ adresse][contenu-complet-sur-github].
 
 ![bg opacity:0.05][illustration-principale]
 
-## Utiliser Git et GitHub de façon efficace (1/3)
+## Utiliser Git et GitHub de façon efficace (1/2)
 
 - Jusqu'à présent, vous avez utilisé Git et GitHub dans le cadre de plusieurs
   cours/projets.
@@ -44,7 +44,7 @@ adresse][contenu-complet-sur-github].
 
 ![bg right:40% w:60%](https://git-scm.com/images/logos/downloads/Git-Logo-2Color.svg)
 
-## Utiliser Git et GitHub de façon efficace (2/3)
+## Utiliser Git et GitHub de façon efficace (2/2)
 
 - Il existe 1000 manières de travailler avec Git et GitHub.
 - Nous n'avons pas la prétention de vous présenter la meilleure manière de
@@ -52,16 +52,6 @@ adresse][contenu-complet-sur-github].
 - Elle reprend ce que vous avez utilisé en ProgServ1 2025-2026.
 
 ![bg right:40% w:35%](https://upload.wikimedia.org/wikipedia/commons/9/91/Octicons-mark-github.svg)
-
-## Utiliser Git et GitHub de façon efficace (3/3)
-
-- Ce workflow est basé sur les bonnes pratiques de développement professionnel.
-- Il est conçu pour être simple à comprendre et à mettre en œuvre.
-- Cela n'empêchera pas d'avoir des conflits de fusion, mais cela facilitera leur
-  résolution.
-
-![bg right:40% w:80%](https://wac-cdn.atlassian.com/dam/jcr:bb02240a-7d85-4f5a-ae7f-c2727b37fc79/01%20Many%20ways%20of%20referring%20to%20a%20commit.svg?cdnVersion=1210)
-![bg right:40% w:80% vertical](https://wac-cdn.atlassian.com/dam/jcr:34c86360-8dea-4be4-92f7-6597d4d5bfae/02%20Feature%20branches.svg?cdnVersion=1210)
 
 ## Différences entre Git et GitHub (1/2)
 
@@ -98,7 +88,7 @@ Le code peut être synchronisé entre les deux pour partager le travail.
 
 ![bg right:40% h:80%](./images/github-01.png)
 
-## Issues (1/3)
+## Issues (1/2)
 
 - Les issues sont des tickets pour suivre les tâches à réaliser.
 - Utilisées pour signaler des bugs, proposer des améliorations ou discuter de
@@ -108,30 +98,20 @@ Le code peut être synchronisé entre les deux pour partager le travail.
 
 ![bg right:40% h:80%](./images/github-02.png)
 
-## Issues (2/3)
-
-- Les issues permettre de suivre les tâches à réaliser, même si vous travaillez
-  seul.e.
-- Elles vous permettent de garder une trace de ce que vous avez fait et de ce
-  qu'il reste à faire.
-- Elles facilitent la communication avec les autres membres de l'équipe.
-
-![bg right:40% h:80%](./images/github-03.png)
-
-## Issues (3/3)
+## Issues (2/2)
 
 - Utilisez les issues pour suivre les tâches à réaliser.
 - Créez une issue pour chaque tâche à réaliser.
 - Distribuez les issues entre les membres de l'équipe.
 - Videz votre cerveau pour ne rien oublier !
 
-![bg right:40% h:80%](./images/github-04.png)
+![bg right:40% h:80%](./images/github-03.png)
 
 ## Branches (1/3)
 
 - Les branches permettent de travailler sur différentes fonctionnalités ou
   corrections de bugs sans affecter la branche principale (main).
-- La branche principale (main) doit toujours être dans un état fonctionnel.
+- La branche principale (`main`) doit toujours être dans un état fonctionnel.
 - Chaque branche représente une ligne de développement distincte.
 
 ![bg right:40% h:80%](./images/github-05.png)
@@ -160,7 +140,7 @@ Le code peut être synchronisé entre les deux pour partager le travail.
 ## Pull requests (1/3)
 
 - Une pull request est une demande de fusion d'une branche dans la branche
-  principale (main).
+  principale (`main`).
 - Elle permet de revoir le code avant de le fusionner dans la branche
   principale.
 - C'est un moment important pour discuter des modifications apportées et
@@ -209,10 +189,10 @@ Le code peut être synchronisé entre les deux pour partager le travail.
 
 ![bg right:40% h:80%](./images/github-15.png)
 
-## Fusion de code (1/4)
+## Fusion de code (1/3)
 
 - Une fois que la pull request approuvée, elle peut être fusionnée dans la
-  branche principale (main).
+  branche principale (`main`).
 - La fusion de code permet d'intégrer les modifications dans la branche
   principale tout gardant un historique clair et compréhensible.
 - Après la fusion, la branche de travail peut être supprimée pour éviter
@@ -220,9 +200,9 @@ Le code peut être synchronisé entre les deux pour partager le travail.
 
 ![bg vertical right:40% contain](https://dam-cdn.atl.orangelogic.com/AssetLink/ljxme1dfx4e5606wi12a6k388038dvuf.png)
 
-## Fusion de code (2/4)
+## Fusion de code (2/3)
 
-- La branche principale (main) doit toujours être dans un état fonctionnel.
+- La branche principale (`main`) doit toujours être dans un état fonctionnel.
 - GitHub propose plusieurs options de fusion :
   - Merge commit.
   - Squash and merge.
@@ -230,25 +210,15 @@ Le code peut être synchronisé entre les deux pour partager le travail.
 
 ![bg vertical right:40% contain](https://dam-cdn.atl.orangelogic.com/AssetLink/d54018nq423762vgh32g4m2o0d4iti3g.png)
 
-## Fusion de code (3/4)
+## Fusion de code (3/3)
 
 - Merge : garde tous les commits de la branche, ce qui peut rendre l'historique
   plus difficile à lire.
 - Squash : combine tous les commits de la branche en un seul commit, ce qui rend
-  l'historique plus propre.
+  l'historique plus propre (méthode recommandée).
 - Rebase : méthode avancée de fusion qui réécrit l'historique.
 
 ![bg vertical right:40% contain](https://wac-cdn.atlassian.com/dam/jcr:4639eeb8-e417-434a-a3f8-a972277fc66a/02%20Merging%20main%20into%20the%20feature%20branh.svg?cdnVersion=1210)
-![bg vertical right:40% contain](https://wac-cdn.atlassian.com/dam/jcr:a712e238-6cb9-4c8c-8ef7-1975dca49be3/04%20Squashing%20a%20commit%20with%20an%20interactive%20rebase.svg?cdnVersion=1210)
-
-## Fusion de code (4/4)
-
-- Nous recommandons d'utiliser l'option "Squash and merge" pour garder un
-  historique propre et éviter les commits intermédiaires inutiles.
-- Cette option permet de combiner tous les commits d'une branche en un seul
-  commit lors de la fusion, ce qui facilite la lecture de l'historique du
-  projet.
-
 ![bg vertical right:40% contain](https://dam-cdn.atl.orangelogic.com/AssetLink/d54018nq423762vgh32g4m2o0d4iti3g.png)
 
 ## Conflits de fusion (1/2)
@@ -315,79 +285,15 @@ Ou une combinaison des deux ?</small>
 
 <!-- _class: lead -->
 
-Illustrons ce processus avec un scénario réaliste de workflow Git et GitHub avec
-gestion de conflit.
-
----
-
-![bg w:70%](./images/conflit-git-01.svg)
-
----
-
-![bg w:70%](./images/conflit-git-02.svg)
-
----
-
-![bg w:70%](./images/conflit-git-03.svg)
-
----
-
-![bg w:70%](./images/conflit-git-04.svg)
-
----
-
-![bg w:70%](./images/conflit-git-05.svg)
-
----
-
-![bg w:70%](./images/conflit-git-06.svg)
-
----
-
-![bg w:70%](./images/conflit-git-07.svg)
-
----
-
-![bg w:70%](./images/conflit-git-08.svg)
-
----
-
-![bg w:70%](./images/conflit-git-09.svg)
-
----
-
-![bg w:70%](./images/conflit-git-10.svg)
-
----
-
-![bg w:70%](./images/conflit-git-11.svg)
-
----
-
-![bg w:70%](./images/conflit-git-12.svg)
-
----
-
-![bg w:70%](./images/conflit-git-13.svg)
-
----
-
-![bg w:70%](./images/conflit-git-14.svg)
-
----
-
-![bg w:70%](./images/conflit-git-15.svg)
-
----
-
-![bg w:70%](./images/conflit-git-16.svg)
+Un workflow de développement illustré est présenté dans le support de cours ici
+[à cette adresse](https://github.com/heig-vd-devapplis-course/heig-vd-devapplis-course/blob/main/01-contenus-du-cours/02-workflow-git-et-github/images/conflit-git.svg).
 
 ## Résumé du workflow
 
 1. Créer une issue pour chaque tâche à réaliser.
 2. En temps voulu, créer une branche depuis chaque issue.
 3. Travailler sur la branche et commiter régulièrement.
-4. Créer une pull request pour fusionner la branche dans main.
+4. Créer une pull request pour fusionner la branche dans `main`.
 5. Demander une revue de code et adapter si besoin.
 6. Une fois approuvée, fusionner la pull request.
 7. Supprimer la branche utilisée par la pull request.
@@ -397,9 +303,8 @@ gestion de conflit.
 
 GitHub permet de forcer l'utilisation de ces pratiques, par exemple :
 
-- Protéger la branche principale (main) pour éviter de pouvoir y faire des
-  commits directs.
-- Obliger de passer via des pull requests.
+- Protéger la branche principale (`main`) pour éviter de pouvoir y faire des
+  commits directs et passer via des pull requests.
 - Obliger d'avoir au moins une approbation avant de pouvoir fusionner une pull
   request.
 - Supprimer automatiquement les branches après la fusion.
@@ -407,6 +312,7 @@ GitHub permet de forcer l'utilisation de ces pratiques, par exemple :
   [1](https://docs.github.com/en/repositories)
   [2](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
   [3](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-the-automatic-deletion-of-branches)
+  et
   [4](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github).
 
 ## Markdown (1/2)
@@ -433,15 +339,40 @@ GitHub permet de forcer l'utilisation de ces pratiques, par exemple :
 
 ## GitHub Classroom, Visual Studio et Docker
 
-- GitHub Classroom est un outil qui permet de créer des dépôts GitHub dans un
-  contexte éducatif.
-- Il permet de suivre les progrès des étudiant.es et de gérer les dépôts de
-  manière centralisée depuis des modèles de dépôt.
+- Rejoignez le dépôt GitHub Classroom pour y créez votre groupe.
 - Le dépôt créé pour votre groupe contient déjà des fichiers de configuration
-  pour utiliser un conteneur de développement avec Visual Studio Code et Docker.
+  pour votre environnement de travail local.
 - Le README fournit des instructions pour configurer votre environnement de
-  développement local pour PHP et SQLite. **Si vous avez des soucis, faites-le
-  nous savoir.**
+  développement local pour PHP et SQLite.
+- Prenez le temps de les examiner.
+- **Si vous avez des soucis, faites-le nous savoir.**
+
+## Programme de la journée
+
+- Constituez votre groupe de projet. Les personnes seules peuvent venir nous
+  voir pour trouver un groupe.
+- Rejoignez le dépôt GitHub Classroom pour y créez/rejoindre votre groupe et
+  mettez en place votre environnement de travail local.
+- Prenez connaissance du projet et de la maquette.
+- Identifiez les tâches à réaliser et créez les issues correspondantes pour les
+  tâches à réaliser.
+- Vous répartir les tâches entre les membres de votre équipe.
+- Commencer à travailler sur les issues.
+
+## Checkpoint fin de journée
+
+- ✅ Groupe constitué et dépôt GitHub Classroom créé et configuré selon les
+  ressources de GitHub [1](https://docs.github.com/en/repositories)
+  [2](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
+  [3](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-the-automatic-deletion-of-branches)
+  et
+  [4](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github).
+- ✅ Contexte du projet et maquette compris.
+- ✅ Environnement de développement local configuré.
+- ✅ Premières issues créées pour les tâches à réaliser.
+- ✅ Premières tâches réparties entre les membres de l'équipe.
+- ✅ Commencement du travail sur les issues.
+- ✅ Les deux PRs journalières créées (Ludovic et Noemi en tant que reviewers).
 
 ## Questions
 

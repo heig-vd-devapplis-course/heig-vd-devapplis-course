@@ -31,20 +31,21 @@ concepts acquis jusqu'ici dans le cursus dans un contexte réaliste.
 
 Les détails de chaque séance composant le cours sont disponibles ci-dessous.
 
-|     Jour | Matin (8:30-12:00)                                                                                                                                                                                                                    | Après-midi (13:00-16:15)                                                                                                                                                                                                                                                                                                 |
-| -------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|    Lundi | -                                                                                                                                                                                                                                     | [Introduction et organisation du cours (présentation en R102 à 13:00)](./01-contenus-du-cours/01-introduction-et-organisation-du-cours/README.md) + [Workflow Git et GitHub](./01-contenus-du-cours/02-workflow-git-et-github/README.md) + Début du projet en autonomie avec organisation du travail avec Git et GitHub. |
+|     Jour | Matin (8:30-12:00)                                                                                                                                                                                                                                                         | Après-midi (13:00-16:15)                                                                                                                                                                                                                                                                                                 |
+| -------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|    Lundi | -                                                                                                                                                                                                                                                                          | [Introduction et organisation du cours (présentation en R102 à 13:00)](./01-contenus-du-cours/01-introduction-et-organisation-du-cours/README.md) + [Workflow Git et GitHub](./01-contenus-du-cours/02-workflow-git-et-github/README.md) + Début du projet en autonomie avec organisation du travail avec Git et GitHub. |
 |    Mardi | [SQLite et PHP : du modèle à l'implémentation (présentation en R102 à 09:00)](./01-contenus-du-cours/03-sqlite-et-php-du-modele-a-limplementation/README.md) + Réalisation du modèle conceptuel (MCD) et logiques (MLD) de la base de données à partir des données brutes. | Création de la base de données (MPD).                                                                                                                                                                                                                                                                                    |
-| Mercredi | Importation des données dans la base de données.                                                                                                                                                                                      | [Identifier et structurer les pages d'une application PHP (présentation en R102 à 13:00)](./01-contenus-du-cours/04-identifier-et-structurer-les-pages-dune-application-php/README.md) + Réalisation des pages (sans interaction avec la base de données).                                                               |
-|    Jeudi | Réalisation des pages (avec interaction avec la base de données).                                                                                                                                                                     | [Déployer une application PHP sur Infomaniak (présentation en R102 à 15:00)](./01-contenus-du-cours/05-deployer-une-application-php-sur-infomaniak/README.md) + Réalisation des pages (avec interaction avec la base de données).                                                                                        |
-| Vendredi | Finalisation de l'application avec déploiement sur Infomaniak.                                                                                                                                                                        | Rendu du travail à 15:00 + Discussions collectives sur l'expérience.                                                                                                                                                                                                                                                     |
+| Mercredi | Importation des données dans la base de données.                                                                                                                                                                                                                           | [Identifier et structurer les pages d'une application PHP (présentation en R102 à 13:00)](./01-contenus-du-cours/04-identifier-et-structurer-les-pages-dune-application-php/README.md) + Réalisation des pages (sans interaction avec la base de données).                                                               |
+|    Jeudi | Réalisation des pages (avec interaction avec la base de données).                                                                                                                                                                                                          | [Déployer une application PHP sur Infomaniak (présentation en R102 à 15:00)](./01-contenus-du-cours/05-deployer-une-application-php-sur-infomaniak/README.md) + Réalisation des pages (avec interaction avec la base de données).                                                                                        |
+| Vendredi | Finalisation de l'application avec déploiement sur Infomaniak.                                                                                                                                                                                                             | Rendu du travail à 15:00 + Discussions collectives sur l'expérience.                                                                                                                                                                                                                                                     |
 
 ## 🏗️ Données à disposition
 
 Les données suivantes sont à votre disposition pour réaliser le projet :
 
-- Maquette Figma : _À venir_.
-- Illustrations : _À venir_.
+- [Maquette Figma](https://dun-series-47099413.figma.site/).
+- [Illustrations](https://imgur.com/a/heig-vd-devapplis-course-3dagQOs).
+- [Composants de base avec styles CSS associés](https://jsfiddle.net/v4pmkcdj/)[^1].
 
 Vous devrez exploiter ces données pour réaliser le projet. Vous êtes libres de
 les traiter et de les structurer comme vous le souhaitez pour les exploiter au
@@ -172,3 +173,17 @@ Les contraintes pour ce cours sont les suivantes :
 
 Ce travail est sous licence
 [Creative Commons Attribution-ShareAlike 4.0 International](./LICENSE.md).
+
+<!-- Footnotes -->
+
+[^1]:
+    Ces composants de base avec styles CSS associés sont à votre disposition
+    pour vous aider à réaliser les pages de votre application web. Vous pouvez
+    les utiliser tels quels ou les modifier selon vos besoins. Ils ne sont pas
+    obligatoires à utiliser, mais peuvent vous faire gagner du temps dans la
+    réalisation de votre projet. N'oubliez pas que le coeur du cours est de vous
+    permettre de mettre en pratique les cours _"ModelDon"_, _"InfraDon"_ et
+    _"ProgServ1"_ pour réaliser une application web simple, donc n'hésitez pas à
+    faire les choix qui vous semblent les plus pertinents pour votre projet.
+    Note : les styles et la page de démonstration ont été générés à l'aide de
+    GitHub Copilot avec le modèle Claude Sonnet 4.6.
