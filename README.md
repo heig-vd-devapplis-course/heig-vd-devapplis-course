@@ -78,8 +78,9 @@ Les groupes et le travail d'équipe sont organisés de la manière suivante :
 - Il est attendu que vous travaillez de façon autonome tout au long du projet en
   appliquant tout ce que vous avez appris jusqu'ici dans le cursus, notamment
   les cours _"ModelDon"_, _"InfraDon"_ et _"ProgServ1"_.
-- Vous n'êtes pas autorisé.es à travailler à distance et devez être présent.es
-  durant les heures de cours indiquées.
+- Si vous avez des problèmes de travail d'équipe, n'hésitez pas à nous contacter
+  pour en discuter et trouver des solutions.
+- Nous vous recommandons de venir sur place pour travailler avec votre binôme.
 - Les salles T102, T104, T133, S105 (avec une clé) et S131 sont à votre
   disposition pour travailler en groupe durant les heures de cours.
 - Des présentations formelles sont prévues durant la semaine pour vous donner
@@ -96,8 +97,6 @@ Les groupes et le travail d'équipe sont organisés de la manière suivante :
 - Des points de synchronisation sont prévus pour vous permettre de poser des
   questions et de discuter de votre travail. Le corps enseignant passera
   régulièrement dans les salles pour faire cela.
-- Si vous avez des questions en dehors de ces points de synchronisation,
-  n'hésitez pas à nous contacter par Teams ou par email.
 
 ## 📊 Échelle d'évaluation
 
