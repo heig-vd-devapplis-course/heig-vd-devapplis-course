@@ -40,8 +40,7 @@ adresse][contenu-complet-sur-github].
 
 ## État actuel de la maquette Figma
 
-- La maquette Figma
-  ([accessible ici](https://www.figma.com/make/Qmx2twEcduvA7RMt4LYosG/Destins-climatiques--Copy-?code-node-id=0-9&p=f&t=o6TagGM02iiodq4I-0&fullscreen=1))
+- La maquette Figma ([accessible ici](https://dun-series-47099413.figma.site/))
   présente une application réactive : lorsque vous cliquez sur un élément,
   l'application s'adapte en conséquence (changement de section, couleurs, etc.).
 - Ce comportement réactif peut être réalisé en utilisant JavaScript pour
