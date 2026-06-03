@@ -15,7 +15,7 @@ Le contenu de ce document est décrit dans la présentation associée, disponibl
 ici :
 [Présentation (web)](https://heig-vd-devapplis-course.github.io/heig-vd-devapplis-course/01-contenus-du-cours/05-deployer-une-application-php-sur-infomaniak/presentation.html)
 ·
-[Présentation (PDF)](https://heig-vd-devapplis-course.github.io/heig-vd-devapplis-course/01-contenus-du-cours/05-deployer-une-application-php-sur-infomaniak-presentation.pdf).
+[Présentation (PDF)](https://heig-vd-devapplis-course.github.io/heig-vd-devapplis-course/01-contenus-du-cours/05-deployer-une-application-php-sur-infomaniak/05-deployer-une-application-php-sur-infomaniak-presentation.pdf).
 
 <!-- URLs -->
 
