@@ -3,7 +3,7 @@ marp: true
 theme: custom-marp-theme
 size: 16:9
 paginate: true
-author: L. Delafontaine, avec l'aide de GitHub Copilot
+author: L. Delafontaine et N. Romano, avec l'aide de GitHub Copilot
 description:
   Introduction et organisation du cours pour le cours DévAppliS à la HEIG-VD,
   Suisse
@@ -25,12 +25,12 @@ _class: lead
 _paginate: false
 -->
 
-<https://github.com/heig-vd-devapplis-course/heig-vd-devapplis-course>
+[<img src="https://raw.githubusercontent.com/primer/octicons/refs/heads/main/icons/mark-github-24.svg" style="vertical-align: middle; width: 32px;" alt="GitHub logo"> `github.com/heig-vd-devapplis-course`](https://github.com/heig-vd-devapplis-course/heig-vd-devapplis-course)
 
 Visualiser le contenu complet sur GitHub [à cette
 adresse][contenu-complet-sur-github].
 
-<small>L. Delafontaine, avec l'aide de
+<small>L. Delafontaine et N. Romano, avec l'aide de
 [GitHub Copilot](https://github.com/features/copilot).</small>
 
 <small>Ce travail est sous licence [CC BY-SA 4.0][license].</small>

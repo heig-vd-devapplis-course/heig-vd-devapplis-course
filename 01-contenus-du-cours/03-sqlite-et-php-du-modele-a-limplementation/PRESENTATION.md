@@ -26,11 +26,13 @@ _class: lead
 _paginate: false
 -->
 
-<img src="images/github-mark.png" height="40px" style="vertical-align:middle"> `heig-vd-devapplis-course`
+[<img src="https://raw.githubusercontent.com/primer/octicons/refs/heads/main/icons/mark-github-24.svg" style="vertical-align: middle; width: 32px;" alt="GitHub logo"> `github.com/heig-vd-devapplis-course`](https://github.com/heig-vd-devapplis-course/heig-vd-devapplis-course)
 
 <small>L. Delafontaine et N. Romano.</small>
 
 <small>Ce travail est sous licence [CC BY-SA 4.0][license].</small>
+
+![bg opacity:0.05][illustration-principale]
 
 <style>
 section { font-size: 26px; }
@@ -402,6 +404,9 @@ données de votre base SQLite dans vos pages PHP.
   par Pythonic AF (image)
 - [ProgServ1 - Bases de données et PDO](https://github.com/heig-vd-progserv-course/heig-vd-progserv1-course/blob/main/01-contenus-du-cours/05-bases-de-donnees-et-pdo/README.md)
   cours ProgServ1 HEIG-VD
+- [Illustration principale][illustration-principale] par
+  [Growtika](https://unsplash.com/@growtika) sur
+  [Unsplash](https://unsplash.com/photos/a-computer-with-a-keyboard-and-mouse-yGQmjh2uOTg)
 
 <!-- URLs -->
 
@@ -409,3 +414,8 @@ données de votre base SQLite dans vos pages PHP.
 	https://github.com/heig-vd-devapplis-course/heig-vd-devapplis-course/blob/main/LICENSE.md
 [contenu-complet-sur-github]:
 	https://github.com/heig-vd-devapplis-course/heig-vd-devapplis-course/blob/main/01-contenus-du-cours/03-sqlite-et-php-du-modele-a-limplementation/README.md
+
+<!-- Illustrations -->
+
+[illustration-principale]:
+	https://images.unsplash.com/photo-1669023414162-5bb06bbff0ec?fit=crop&h=720
