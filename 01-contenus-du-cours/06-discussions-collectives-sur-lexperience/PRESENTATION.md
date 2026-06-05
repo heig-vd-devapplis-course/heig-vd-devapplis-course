@@ -55,6 +55,19 @@ qui a bien fonctionné ou ce qui pourrait être amélioré.
 
 Vous l'avez fait, bravo ! 🎉
 
+## Bravo !
+
+Vous pouvez être fier.es de ce que vous avez fait.
+
+En partant de zéro, vous avez réussi à développer une application web
+fonctionnelle et à la déployer en ligne.
+
+C'est une réalisation importante et un excellent point de départ pour votre
+parcours en développement d'applications.
+
+Il s'agit d'une étape clé dans votre apprentissage, et vous avez acquis des
+compétences précieuses qui vous seront utiles tout au long de votre carrière.
+
 ## Comment s'est passée votre expérience ?
 
 - Comment avez-vous vécu la réalisation de ce projet ?
